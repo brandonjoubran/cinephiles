@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+// Dev defaults to local API. Production build sets VITE_API_URL="" (same origin).
+const API_BASE =
+  import.meta.env.VITE_API_URL !== undefined
+    ? import.meta.env.VITE_API_URL
+    : "http://127.0.0.1:8000";
 
 export async function api(path, options = {}) {
   const headers = { ...options.headers };

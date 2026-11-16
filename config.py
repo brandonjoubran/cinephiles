@@ -1,7 +1,22 @@
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+def _materialize_google_creds_from_env() -> None:
+    """On Render, paste the service-account JSON into GOOGLE_CREDS_JSON."""
+    raw = os.getenv("GOOGLE_CREDS_JSON", "").strip()
+    if not raw:
+        return
+    path = Path(os.getenv("GOOGLE_CREDS_FILE", "/tmp/google-creds.json"))
+    path.write_text(raw, encoding="utf-8")
+    os.environ["GOOGLE_CREDS_FILE"] = str(path)
+
+
+_materialize_google_creds_from_env()
 
 ENV = os.getenv("ENV", "dev")
 SPREADSHEET_NAME = os.getenv("SPREADSHEET_NAME", "OnlyCinephilesDB_Dev")

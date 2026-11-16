@@ -1,0 +1,32 @@
+# New Render service for the optimized stack.
+# Leave your existing web-branch service alone so you can fall back instantly.
+#
+# Dashboard: New → Blueprint → this repo → create cinephiles-v2
+# Then set the sync:false secrets in the dashboard (Google JSON, TMDB keys).
+# Test https://cinephiles-v2.onrender.com before pointing any custom domain here.
+# Rollback: keep using the old service / point the domain back at it.
+
+services:
+  - type: web
+    name: cinephiles-v2
+    runtime: docker
+    plan: starter
+    branch: optimized
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ENV
+        value: prod
+      - key: SPREADSHEET_NAME
+        value: OnlyCinephilesDB
+      - key: GOOGLE_CREDS_FILE
+        value: /tmp/google-creds.json
+      - key: GOOGLE_CREDS_JSON
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: API_READ_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
