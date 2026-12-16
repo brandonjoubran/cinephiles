@@ -126,6 +126,13 @@
         .track { height: 8px; background: #2a2433; border-radius: 99px; overflow: hidden; }
         .fill { height: 100%; background: #f0d7a2; border-radius: 99px; }
         .count { text-align: right; color: #b7aea2; }
+        .month { margin: 0 0 14px; }
+        .month-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .month-head strong { font-size: 1rem; }
+        .month-head span, .month-films { color: #b7aea2; font-size: 0.88rem; }
+        .month-films { margin-top: 4px; }
+        .month.best .fill { background: #f0d7a2; }
+        .month.worst .fill { background: #e7b3a1; }
         .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; min-width: 640px; }
@@ -179,6 +186,83 @@
                 </a>
                 {% endfor %}
             </div>
+        </section>
+
+        <section>
+            <p class="kicker">The months</p>
+            <h2>Which themes landed</h2>
+            <p class="lede" style="margin-bottom: 18px;">The sheet doesn’t name the monthly themes, so this is the club’s average rating for the films each month. January is one film. September is the best month that had a full slate.</p>
+            <div class="cards" style="margin-bottom: 22px;">
+                <article class="card">
+                    <div>
+                        <p class="label">Highest</p>
+                        <h3>January · 4.7</h3>
+                    </div>
+                    <p>City of God, from six ratings. The peak, and a theme of one.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Best full month</p>
+                        <h3>September · 4.3</h3>
+                    </div>
+                    <p>He Got Game, The Social Network, and Malcolm X. Fifteen ratings, and Spike Lee directed two of them.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Lowest</p>
+                        <h3>April · 3.7</h3>
+                    </div>
+                    <p>The Hangover and Friendship. The least loved pair of the year.</p>
+                </article>
+            </div>
+            {% set best = (months|max(attribute='avg')).avg %}
+            {% set worst = (months|min(attribute='avg')).avg %}
+            {% for month in months %}
+            <div class="month {% if month.avg == best %}best{% elif month.avg == worst %}worst{% endif %}">
+                <div class="month-head">
+                    <strong>{{ month.name }}</strong>
+                    <span>{{ month.avg|one }} · {{ month.films_count }} film{% if month.films_count != 1 %}s{% endif %} · {{ month.ratings }} ratings</span>
+                </div>
+                <div class="track"><div class="fill" style="width: {{ [((month.avg - 3.4) / 1.4 * 100)|round, 8]|max }}%"></div></div>
+                <p class="month-films">{% for film in month.films %}{{ film.title }} {{ '%.1f'|format(film.avg) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section>
+            <p class="kicker">Who made them</p>
+            <h2>Directors, actors, and where the films came from</h2>
+            <div class="cards">
+                <article class="card">
+                    <div>
+                        <p class="label">Director, three times</p>
+                        <h3>Spike Lee</h3>
+                    </div>
+                    <p>Do the Right Thing, He Got Game, and Malcolm X. Nobody else directed more than one. Those three average 4.1.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">On screen twice</p>
+                        <h3>Denzel Washington</h3>
+                    </div>
+                    <p>He Got Game and Malcolm X, both for Spike Lee. Rachel McAdams is the only other lead who shows up twice, in The Notebook and About Time.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">The decade</p>
+                        <h3>The 2000s</h3>
+                    </div>
+                    <p>Five films. The 1990s and 1980s had four each. It’s a Wonderful Life is the oldest, from 1946. Friendship is the newest, from 2024.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Where they were made</p>
+                        <h3>16 from the USA</h3>
+                    </div>
+                    <p>The rest: City of God, Solaris, Your Name, Fantastic Planet, Autumn Sonata, Lawrence of Arabia, and Come and See.</p>
+                </article>
+            </div>
+            <p class="foot">Directors and actors are the credited director and the first five billed names on Letterboxd. A month’s rating is the average of every logged score that month, not an average of the film averages.</p>
         </section>
 
         <section>

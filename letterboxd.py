@@ -1024,6 +1024,12 @@ from db import get_watchlist_sheet, get_users_sheet, get_nominations_sheet, get_
 
 app = Flask(__name__)
 
+def _one_decimal(value):
+    from decimal import Decimal, ROUND_HALF_UP
+    return Decimal(str(value)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+app.jinja_env.filters["one"] = _one_decimal
+
 load_dotenv()
 
 # from playwright.sync_api import sync_playwright
