@@ -189,42 +189,43 @@
         </section>
 
         <section>
-            <p class="kicker">The months</p>
+            <p class="kicker">The themes</p>
             <h2>Which themes landed</h2>
-            <p class="lede" style="margin-bottom: 18px;">The sheet doesn’t name the monthly themes, so this is the club’s average rating for the films each month. January is one film. September is the best month that had a full slate.</p>
+            <p class="lede" style="margin-bottom: 18px;">Each theme is the pair of films you watched for it. The score is the average of every logged rating in that pair.</p>
             <div class="cards" style="margin-bottom: 22px;">
                 <article class="card">
                     <div>
-                        <p class="label">Highest</p>
-                        <h3>January · 4.7</h3>
+                        <p class="label">Most loved</p>
+                        <h3>Based on a true story · 4.5</h3>
                     </div>
-                    <p>City of God, from six ratings. The peak, and a theme of one.</p>
+                    <p>The Social Network and Malcolm X. Eleven ratings, and the highest finished theme.</p>
                 </article>
                 <article class="card">
                     <div>
-                        <p class="label">Best full month</p>
-                        <h3>September · 4.3</h3>
+                        <p class="label">Close behind</p>
+                        <h3>War · 4.30</h3>
                     </div>
-                    <p>He Got Game, The Social Network, and Malcolm X. Fifteen ratings, and Spike Lee directed two of them.</p>
+                    <p>Lawrence of Arabia and Come and See, from five ratings. Oscar winners are 4.28 from eighteen, so the bigger sample is almost as high.</p>
                 </article>
                 <article class="card">
                     <div>
-                        <p class="label">Lowest</p>
-                        <h3>April · 3.7</h3>
+                        <p class="label">Least loved</p>
+                        <h3>Comedy · 3.7</h3>
                     </div>
-                    <p>The Hangover and Friendship. The least loved pair of the year.</p>
+                    <p>The Hangover and Friendship. Animated is just above it. The wildcards sit in the middle.</p>
                 </article>
             </div>
-            {% set best = (months|max(attribute='avg')).avg %}
-            {% set worst = (months|min(attribute='avg')).avg %}
-            {% for month in months %}
-            <div class="month {% if month.avg == best %}best{% elif month.avg == worst %}worst{% endif %}">
+            {% set finished = themes|rejectattr('open')|list %}
+            {% set best = (finished|max(attribute='avg')).avg %}
+            {% set worst = (finished|min(attribute='avg')).avg %}
+            {% for theme in themes %}
+            <div class="month {% if not theme.open and theme.avg == best %}best{% elif not theme.open and theme.avg == worst %}worst{% endif %}">
                 <div class="month-head">
-                    <strong>{{ month.name }}</strong>
-                    <span>{{ month.avg|one }} · {{ month.films_count }} film{% if month.films_count != 1 %}s{% endif %} · {{ month.ratings }} ratings</span>
+                    <strong>{{ theme.name }}</strong>
+                    <span>{{ '%.2f'|format(theme.avg) }} · {{ theme.ratings }} ratings{% if theme.open %} · still open{% endif %}</span>
                 </div>
-                <div class="track"><div class="fill" style="width: {{ [((month.avg - 3.4) / 1.4 * 100)|round, 8]|max }}%"></div></div>
-                <p class="month-films">{% for film in month.films %}{{ film.title }} {{ '%.1f'|format(film.avg) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+                <div class="track"><div class="fill" style="width: {{ [((theme.avg - 3.5) / 1.1 * 100)|round, 8]|max }}%"></div></div>
+                <p class="month-films">{% for film in theme.films %}{{ film.title }} {{ '%.1f'|format(film.avg) }}{% if not loop.last %} · {% endif %}{% endfor %}{% if theme.open %} · second film not chosen yet{% endif %}</p>
             </div>
             {% endfor %}
         </section>
@@ -262,7 +263,7 @@
                     <p>The rest: City of God, Solaris, Your Name, Fantastic Planet, Autumn Sonata, Lawrence of Arabia, and Come and See.</p>
                 </article>
             </div>
-            <p class="foot">Directors and actors are the credited director and the first five billed names on Letterboxd. A month’s rating is the average of every logged score that month, not an average of the film averages.</p>
+            <p class="foot">Directors and actors are the credited director and the first five billed names on Letterboxd. A theme’s rating is the average of every logged score for its films.</p>
         </section>
 
         <section>
