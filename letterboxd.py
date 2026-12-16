@@ -1007,6 +1007,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 import os
+import json
 from datetime import datetime
 from oauth2client.service_account import ServiceAccountCredentials
 from dotenv import load_dotenv
@@ -1022,6 +1023,12 @@ from utils_optimized import get_rotw_counts, build_stats, movies_after_date
 from db import get_watchlist_sheet, get_users_sheet, get_nominations_sheet, get_selected_sheet, get_meetings_sheet, get_selected_records, get_meetings_records
 
 app = Flask(__name__)
+
+def _one_decimal(value):
+    from decimal import Decimal, ROUND_HALF_UP
+    return Decimal(str(value)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+app.jinja_env.filters["one"] = _one_decimal
 
 load_dotenv()
 
@@ -2028,6 +2035,18 @@ def add_meeting():
     save_cache(cache)
 
     return redirect(url_for('meetings'))
+
+@app.route('/wrapped')
+def wrapped():
+    """Temporary 2026 club recap. Numbers are a snapshot, not a live sheet read."""
+    path = os.path.join(os.path.dirname(__file__), "wrapped_2026.json")
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    minutes = data["talk_minutes"]
+    data["talk_hours"] = minutes // 60
+    data["talk_remain"] = minutes % 60
+    return render_template("wrapped.html", **data)
+
 
 @app.route('/leaderboard')
 def leaderboard():

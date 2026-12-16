@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Only Cinephiles · 2026 Wrapped</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Inter, sans-serif;
+            background: #100e14;
+            color: #f4efe6;
+            line-height: 1.5;
+        }
+        a { color: inherit; }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(16, 14, 20, 0.92);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+        .nav-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            text-decoration: none;
+            color: #c8c0b4;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 999px;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .nav-item.active { background: #f0d7a2; color: #1a140c; }
+        main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+        .hero { padding: 36px 0 20px; }
+        .kicker {
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            color: #f0d7a2;
+            font-weight: 600;
+        }
+        h1 {
+            font-family: Fraunces, serif;
+            font-size: clamp(3.2rem, 8vw, 6.4rem);
+            font-weight: 650;
+            line-height: 0.92;
+            margin: 10px 0 16px;
+        }
+        .lede { max-width: 38rem; color: #d9d0c4; font-size: 1.15rem; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 32px 0 48px;
+        }
+        .stat {
+            background: #1b1722;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .stat b {
+            display: block;
+            font-family: Fraunces, serif;
+            font-size: 1.8rem;
+            font-weight: 650;
+        }
+        .stat span { color: #b7aea2; font-size: 0.9rem; }
+        h2 {
+            font-family: Fraunces, serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 650;
+            margin: 8px 0 16px;
+        }
+        section { margin: 48px 0; }
+        .slate {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+            gap: 14px;
+        }
+        .film {
+            text-decoration: none;
+            color: inherit;
+        }
+        .poster {
+            aspect-ratio: 2 / 3;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #2a2433;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .film strong { display: block; font-size: 0.95rem; }
+        .film em { color: #b7aea2; font-style: normal; font-size: 0.82rem; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+        .card {
+            background: linear-gradient(180deg, #241d2e, #1b1722);
+            border-radius: 18px;
+            padding: 18px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card .label { color: #f0d7a2; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+        .card h3 { font-family: Fraunces, serif; font-size: 1.55rem; line-height: 1.15; margin: 10px 0; font-weight: 650; }
+        .card p { color: #d9d0c4; font-size: 0.95rem; }
+        .bars { display: grid; gap: 10px; }
+        .bar-row { display: grid; grid-template-columns: 140px 1fr 36px; gap: 10px; align-items: center; }
+        .bar-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .track { height: 8px; background: #2a2433; border-radius: 99px; overflow: hidden; }
+        .fill { height: 100%; background: #f0d7a2; border-radius: 99px; }
+        .count { text-align: right; color: #b7aea2; }
+        .month { margin: 0 0 14px; }
+        .month-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .month-head strong { font-size: 1rem; }
+        .month-head span, .month-films { color: #b7aea2; font-size: 0.88rem; }
+        .month-films { margin-top: 4px; }
+        .month.best .fill { background: #f0d7a2; }
+        .month.worst .fill { background: #e7b3a1; }
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 640px; }
+        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
+        th { color: #b7aea2; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+        td a { text-decoration: none; }
+        td a:hover { text-decoration: underline; }
+        .foot { color: #9c9488; font-size: 0.88rem; margin-top: 28px; }
+        @media (max-width: 720px) {
+            .split { grid-template-columns: 1fr; }
+            .bar-row { grid-template-columns: 108px 1fr 32px; }
+            h1 { font-size: 3.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-item">📊 Stats</a>
+            <a href="{{ url_for('watchlist') }}" class="nav-item">🎬 Watchlist</a>
+            <a href="{{ url_for('meetings') }}" class="nav-item">📅 Meetings</a>
+            <a href="{{ url_for('leaderboard') }}" class="nav-item">🏆 Leaderboard</a>
+            <a href="{{ url_for('wrapped') }}" class="nav-item active">✨ Wrapped</a>
+        </div>
+    </nav>
+    <main>
+        <header class="hero">
+            <p class="kicker">Only Cinephiles · {{ year }}</p>
+            <h1>Wrapped</h1>
+            <p class="lede">From City of God in January to It’s a Wonderful Life in December. {{ film_count }} films made the cut, and the club still showed up to talk about them.</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat"><b>{{ film_count }}</b><span>films watched</span></div>
+            <div class="stat"><b>{{ meeting_count }}</b><span>meetings logged</span></div>
+            <div class="stat"><b>{{ '%.1f'|format(club_avg) }}</b><span>average rating</span></div>
+            <div class="stat"><b>{{ review_count }}</b><span>logged reviews</span></div>
+            <div class="stat"><b>{{ '{:,}'.format(word_count) }}</b><span>words written</span></div>
+            <div class="stat"><b>{{ talk_hours }}h {{ talk_remain }}m</b><span>in the meetings</span></div>
+        </div>
+
+        <section>
+            <p class="kicker">The slate</p>
+            <h2>Every film that won the vote</h2>
+            <div class="slate">
+                {% for film in films %}
+                <a class="film" href="https://letterboxd.com/film/{{ film.slug }}/" target="_blank" rel="noreferrer">
+                    <img class="poster" src="{{ film.poster }}" alt="" />
+                    <strong>{{ film.title }}</strong>
+                    <em>{{ film.date }}{% if film.avg %} · {{ '%.1f'|format(film.avg) }}{% endif %}</em>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section>
+            <p class="kicker">The themes</p>
+            <h2>Which themes landed</h2>
+            <p class="lede" style="margin-bottom: 18px;">Each theme is the pair of films you watched for it. The score is the average of every logged rating in that pair.</p>
+            <div class="cards" style="margin-bottom: 22px;">
+                <article class="card">
+                    <div>
+                        <p class="label">Most loved</p>
+                        <h3>Based on a true story · 4.5</h3>
+                    </div>
+                    <p>The Social Network and Malcolm X. Eleven ratings, and the highest finished theme.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Close behind</p>
+                        <h3>War · 4.30</h3>
+                    </div>
+                    <p>Lawrence of Arabia and Come and See, from five ratings. Oscar winners are 4.28 from eighteen, so the bigger sample is almost as high.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Least loved</p>
+                        <h3>Comedy · 3.7</h3>
+                    </div>
+                    <p>The Hangover and Friendship. Animated is just above it. The wildcards sit in the middle.</p>
+                </article>
+            </div>
+            {% set finished = themes|rejectattr('open')|list %}
+            {% set best = (finished|max(attribute='avg')).avg %}
+            {% set worst = (finished|min(attribute='avg')).avg %}
+            {% for theme in themes %}
+            <div class="month {% if not theme.open and theme.avg == best %}best{% elif not theme.open and theme.avg == worst %}worst{% endif %}">
+                <div class="month-head">
+                    <strong>{{ theme.name }}</strong>
+                    <span>{{ '%.2f'|format(theme.avg) }} · {{ theme.ratings }} ratings{% if theme.open %} · still open{% endif %}</span>
+                </div>
+                <div class="track"><div class="fill" style="width: {{ [((theme.avg - 3.5) / 1.1 * 100)|round, 8]|max }}%"></div></div>
+                <p class="month-films">{% for film in theme.films %}{{ film.title }} {{ '%.1f'|format(film.avg) }}{% if not loop.last %} · {% endif %}{% endfor %}{% if theme.open %} · second film not chosen yet{% endif %}</p>
+            </div>
+            {% endfor %}
+        </section>
+
+        <section>
+            <p class="kicker">Who made them</p>
+            <h2>Directors, actors, and where the films came from</h2>
+            <div class="cards">
+                <article class="card">
+                    <div>
+                        <p class="label">Director, three times</p>
+                        <h3>Spike Lee</h3>
+                    </div>
+                    <p>Do the Right Thing, He Got Game, and Malcolm X. Nobody else directed more than one. Those three average 4.1.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">On screen twice</p>
+                        <h3>Denzel Washington</h3>
+                    </div>
+                    <p>He Got Game and Malcolm X, both for Spike Lee. Rachel McAdams is the only other lead who shows up twice, in The Notebook and About Time.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">The decade</p>
+                        <h3>The 2000s</h3>
+                    </div>
+                    <p>Five films. The 1990s and 1980s had four each. It’s a Wonderful Life is the oldest, from 1946. Friendship is the newest, from 2024.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Where they were made</p>
+                        <h3>16 from the USA</h3>
+                    </div>
+                    <p>The rest: City of God, Solaris, Your Name, Fantastic Planet, Autumn Sonata, Lawrence of Arabia, and Come and See.</p>
+                </article>
+            </div>
+            <p class="foot">Directors and actors are the credited director and the first five billed names on Letterboxd. A theme’s rating is the average of every logged score for its films.</p>
+        </section>
+
+        <section>
+            <p class="kicker">Superlatives</p>
+            <h2>How the year felt</h2>
+            <div class="cards">
+                <article class="card">
+                    <div>
+                        <p class="label">Never missed</p>
+                        <h3>bjoubs</h3>
+                    </div>
+                    <p>All {{ meeting_count }} logged meetings, and a review on all {{ film_count }} films.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Right behind</p>
+                        <h3>KingKrab · GeoMoD</h3>
+                    </div>
+                    <p>20 and 19 meetings. The room was rarely without them.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Review of the week</p>
+                        <h3>bjoubs, six times</h3>
+                    </div>
+                    <p>KingKrab and mskills43 took five each. GeoMoD took four.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Picks that won</p>
+                        <h3>bjoubs nominated 7</h3>
+                    </div>
+                    <p>GeoMoD and mskills43 each put four winners on the calendar.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Fullest room</p>
+                        <h3>About Time</h3>
+                    </div>
+                    <p>March 2. Eleven people in the meeting, and 12 logged ratings after.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Longest talk</p>
+                        <h3>Solaris</h3>
+                    </div>
+                    <p>63 minutes together, then 3,446 words of reviews. bjoubs wrote 868 of them.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Shortest talk</p>
+                        <h3>The Hangover</h3>
+                    </div>
+                    <p>Fourteen minutes, and 115 words across five reviews. The club was done.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Loved widest</p>
+                        <h3>The Departed</h3>
+                    </div>
+                    <p>4.6 from 11 ratings. The highest score with a full room behind it.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Peak scores</p>
+                        <h3>City of God</h3>
+                    </div>
+                    <p>Tied with The Social Network at 4.7, both from six ratings.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Most split</p>
+                        <h3>Dazed and Confused</h3>
+                    </div>
+                    <p>Scores ran from 3 to 5. The widest spread of any film this year.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">Most words</p>
+                        <h3>bjoubs · GeoMoD</h3>
+                    </div>
+                    <p>5,544 and 5,128 words. mskills43 was next, at 3,275.</p>
+                </article>
+                <article class="card">
+                    <div>
+                        <p class="label">The closer</p>
+                        <h3>It’s a Wonderful Life</h3>
+                    </div>
+                    <p>December 15. Nominated by mskills43. A 4.3 from the six people who logged it.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <p class="kicker">New this year</p>
+            <h2>Four people joined the club</h2>
+            <div class="cards">
+                {% for member in new_members %}
+                <article class="card">
+                    <div>
+                        <p class="label">{{ member.joined }}</p>
+                        <h3>{{ member.name }}</h3>
+                    </div>
+                    <p>Joined in {{ year }}.</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="split">
+            <div>
+                <p class="kicker">Attendance</p>
+                <h2>Who was in the room</h2>
+                <div class="bars">
+                    {% for name, count in attendance %}
+                    <div class="bar-row">
+                        <span>{{ name }}</span>
+                        <div class="track"><div class="fill" style="width: {{ (count / meeting_count * 100)|round }}%"></div></div>
+                        <span class="count">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div>
+                <p class="kicker">On the page</p>
+                <h2>Who wrote it down</h2>
+                <div class="bars">
+                    {% for name, count in words[:8] %}
+                    <div class="bar-row">
+                        <span>{{ name }}</span>
+                        <div class="track"><div class="fill" style="width: {{ (count / words[0][1] * 100)|round }}%"></div></div>
+                        <span class="count">{{ count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="foot">Word counts from Letterboxd reviews logged against this year’s club films.</p>
+            </div>
+        </section>
+
+        <section>
+            <p class="kicker">The list</p>
+            <h2>Ratings, picks, and reviews of the week</h2>
+            <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Film</th>
+                        <th>When</th>
+                        <th>Avg</th>
+                        <th>Nominated by</th>
+                        <th>Review of the week</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for film in films %}
+                    <tr>
+                        <td><a href="https://letterboxd.com/film/{{ film.slug }}/" target="_blank" rel="noreferrer">{{ film.title }}</a></td>
+                        <td>{{ film.date }}</td>
+                        <td>{% if film.avg %}{{ '%.1f'|format(film.avg) }}{% else %}—{% endif %}</td>
+                        <td>{{ film.nominated_by }}</td>
+                        <td>{{ film.rotw | join(', ') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            <p class="foot">Snapshot of the club sheet and FilmLog, not a live read. Ratings only include people who logged the film. It’s a Wonderful Life uses the nominator and votes from its watchlist row before it was marked complete. This page is a temporary year-end recap.</p>
+        </section>
+    </main>
+</body>
+</html>
