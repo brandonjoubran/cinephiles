@@ -1007,6 +1007,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 import os
+import json
 from datetime import datetime
 from oauth2client.service_account import ServiceAccountCredentials
 from dotenv import load_dotenv
@@ -2028,6 +2029,18 @@ def add_meeting():
     save_cache(cache)
 
     return redirect(url_for('meetings'))
+
+@app.route('/wrapped')
+def wrapped():
+    """Temporary 2026 club recap. Numbers are a snapshot, not a live sheet read."""
+    path = os.path.join(os.path.dirname(__file__), "wrapped_2026.json")
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+    minutes = data["talk_minutes"]
+    data["talk_hours"] = minutes // 60
+    data["talk_remain"] = minutes % 60
+    return render_template("wrapped.html", **data)
+
 
 @app.route('/leaderboard')
 def leaderboard():
